@@ -34,7 +34,7 @@ fastaplUtils - utils used by fastapl which might be useful in other contexts as 
   sub addTo;         #add numerical values to values in an array or hash.
   sub makeSum1;      #Linearly adjust values of array or hash, so that they sum to one.
   sub say2;          #say to STDERR, and also STDOUT unless both are connected to a terminal.
-  
+
   #  Print with markup; e.g. printin( 'blue,ul', @arg ) prints "@arg" in blue, underlined text.
   sub printinHtml;   #printin using HTML tags
   sub printinXterm;  #printin xterm escape cods
@@ -163,7 +163,7 @@ sub hstrf{
             or   die  'hstrf() only expected one argument when its first is an array reference, but got ', 0+@_, ' args.';
         my %h  =  @$_;
         $hRef  =  \%h;
-    }    
+    }
     else{
         die  "hstrf() did not expect its first argument to be a reference of type '$argType'.";
     }
@@ -290,14 +290,14 @@ sub maxSegs{
 #    addTo @array, 3;       # Adds 3 to all elements in the @array.
 #    addTo %hash,  3;       # Adds 3 to all values in %hash
 #
-#    addTo @array, x₁,…,xₙ; 
+#    addTo @array, x₁,…,xₙ;
 #    # For @array of size n,  Does vector addition version of:  @array += x₁,…,xₙ
 #    # Error if @array has non-empty size not equal to n.
 #    # If @array is empty, does  @array= x₁,…,xₙ
 #
 #
 #    addTo %hash, key₁, val₁, ...;  # Does $hash{keyᵢ} += valᵢ for all key,val pairs.
-#    
+#
 #  ToConsider: silently ignore non-numerical values, instead of letting an "isn't numerical (+)" error happen.
 sub addTo( \[@%]@ ){
     @_ > 1  or   die  'addTo expected at least 2 arguments, but got "@_"';
@@ -380,10 +380,10 @@ sub printinHtml{
     my @directive  =  split ',' => $markupSpec;
     for( @directive ){
         if( /blink/         ){$opn .= '<BLINK>';  $clz = '</BLINK>' . $clz;  next}
-        if( /bold/          ){$opn .= '<B>'    ;  $clz = '</B>'     . $clz;  next}   
+        if( /bold/          ){$opn .= '<B>'    ;  $clz = '</B>'     . $clz;  next}
         if( /it(?:alics?)?/ ){$opn .= '<I>'    ;  $clz = '</I>'     . $clz;  next}
         if( /iv|inverse/    ){                                               next}
-        if( /ul|underline/  ){$opn .= '<U>'    ;  $clz = '</U>'     . $clz;  next}   
+        if( /ul|underline/  ){$opn .= '<U>'    ;  $clz = '</U>'     . $clz;  next}
         if( /plain/         ){                                               next}
 
         my $colorHex;
@@ -410,10 +410,10 @@ sub printinXterm{
     my @directive  =  split ',' => $markupSpec;
     for( @directive ){
         if( /blink/         ){$opn .= "\e[5m";  $clz = "\e[25m" . $clz;  next}
-        if( /bold/          ){$opn .= "\e[1m";  $clz = "\e[0m"  . $clz;  next}   
+        if( /bold/          ){$opn .= "\e[1m";  $clz = "\e[0m"  . $clz;  next}
         if( /it(?:alics?)?/ ){                                           next}
         if( /iv|inverse/    ){$opn .= "\e[7m";  $clz = "\e[27m" . $clz;  next}
-        if( /ul|underline/  ){$opn .= "\e[4m";  $clz = "\e[24m" . $clz;  next}   
+        if( /ul|underline/  ){$opn .= "\e[4m";  $clz = "\e[24m" . $clz;  next}
         if( /plain/         ){                                           next}
         if(  exists $nameToXColorCode{$_}  ){
             $opn  .=  "\e[" . $nameToXColorCode{$_} . 'm';
