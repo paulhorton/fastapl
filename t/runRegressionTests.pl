@@ -2,7 +2,7 @@
 use Cwd;
 use File::Basename;
 use File::Spec::Functions;
-use feature qw(say);
+use v5.36;
 
 #  Prepend local modules directory onto Perl lib path
 my $modulesPath=   catfile(  dirname(Cwd::abs_path $0)=> '..'=> 'modules/perl5');
