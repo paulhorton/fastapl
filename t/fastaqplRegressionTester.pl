@@ -8,7 +8,7 @@
 #
 #  See pod below for details.
 
-use strict;
+use v5.36;
 use Getopt::Long qw(:config posix_default bundling permute);
 use Pod::Usage;
 use File::Basename;
@@ -19,8 +19,8 @@ use Time::HiRes;
 use feature qw(say state);
 
 
-sub nextLine($);    #Return next line from $file, skipping empty and comment lines.
-sub printError($);  #Print $message to STDERR.  And to STDOUT as well if it is bound to a terminal.
+sub nextLine :prototype($);    #Return next line from $file, skipping empty and comment lines.
+sub printError :prototype($);  #Print $message to STDERR.  And to STDOUT as well if it is bound to a terminal.
 
 
 #  ──────────  Declarations of ARGV related global variables.  ──────────
@@ -397,7 +397,7 @@ sub assertCommandOutputMatchesExpected{
 
 
 #  Return next line from $file, skipping empty and comment lines.
-sub nextLine($){
+sub nextLine :prototype($){
     my $file  =  $_[0]   or   die  'nextLine called without args';
     my $line = '';
     $line  =  <$file>    while  $line =~ /^(#|$)/;
@@ -406,7 +406,7 @@ sub nextLine($){
 
 
 #  Print $message to STDERR. If stdout is a terminal print to STDOUT as well.
-sub printError($){
+sub printError :prototype($){
     my $message  =  'Command line parsing error; '  .  $_[0]  .  "\n";
     print STDERR $message;
     print STDOUT $message   unless -t *STDOUT;
