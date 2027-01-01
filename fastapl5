@@ -689,7 +689,7 @@ sub _embeddedRecordScript{
 sub _dieIfScriptCompileError{
     my( $script, $scriptType )  =  @_;
 
-    eval   "no strict 'vars'; no indirect; use warnings; sub{"
+    eval   "no strict 'vars'; use warnings; sub{"
         .  $script
         .  "\n}";   #Achtung!  "\n" here prevents script ending in a comment line from hiding the closing bracket in sub{ SCRIPT }
 
