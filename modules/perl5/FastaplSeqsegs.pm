@@ -13,10 +13,10 @@ use Carp  'confess';
 use feature  'say';
 use strict;
 
-sub SIZ(){  0  }  #Number of coords held; or equivalently, twice the number of segments held.
-sub NAM(){  1  }  #Name of this collection of matches.
-sub ITR(){  2  }  #Number for built-in iterator ab();
-sub VEC(){  3  }  #Vec string holding data.
+sub SIZ :prototype() { 0 }  #Number of coords held; or equivalently, twice the number of segments held.
+sub NAM :prototype() { 1 }  #Name of this collection of matches.
+sub ITR :prototype() { 2 }  #Number for built-in iterator ab();
+sub VEC :prototype() { 3 }  #Vec string holding data.
 
 
 $::seq    if 0;   #Suppress used only once warnings
