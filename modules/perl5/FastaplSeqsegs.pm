@@ -14,9 +14,9 @@ use feature  'say';
 use strict;
 
 sub SIZ(){  0  }  #Number of coords held; or equivalently, twice the number of segments held.
-sub NAM(){  1  }  #Name of this collection of matches.                                       
-sub ITR(){  2  }  #Number for built-in iterator ab();                                        
-sub VEC(){  3  }  #Vec string holding data.                                                  
+sub NAM(){  1  }  #Name of this collection of matches.
+sub ITR(){  2  }  #Number for built-in iterator ab();
+sub VEC(){  3  }  #Vec string holding data.
 
 
 $::seq    if 0;   #Suppress used only once warnings
@@ -158,7 +158,7 @@ sub ab{
     }
 
     ($::a, $::b)  =   unpack 'll',  substr $$self[VEC], 8*$$self[ITR], 8;
-    
+
     return  ++$$self[ITR];
 }
 
@@ -227,7 +227,7 @@ sub widen{
     my( $newUp, $newDw );
 
     if(  $::seqIsCirc  ){
-        #  Circular so $newUp, $newDw can be of mixed sign. 
+        #  Circular so $newUp, $newDw can be of mixed sign.
         #  But both should be ∈ [-len,+len] with |$newUp-$newDw| ≦ len
         my $lenHalf  =  $len / 2;
         for my $i (0..$$self[SIZ]-1){
